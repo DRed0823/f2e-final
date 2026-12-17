@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理——Arcade Hub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+     <nav id="nav">
+        <a href="../index.html"><img src="../images/logo.png" alt="Logo"></a>
+        <div id="navLinks">
+            <a href="hubNews.html" class="navBtn">機廳公告</a>
+            <a href="gameNews.html" class="navBtn">官方公告</a>
+            <a href="https://youtu.be/dQw4w9WgXcQ" target="_blank" class="navBtn">直播連結</a>
+            <a href="contact.html" class="navBtn">聯絡我們</a>
+        </div>
+    </nav>
+
+    <main class="mainContainer">
+        <header><h1>機廳公告管理後台</h1></header>
+
+        <section id="loginSection" class="adminBox">
+            <h2>管理員驗證</h2>
+            <form id="loginForm" class="formGroup">
+                <input type="text" id="adminPwdInput" class="adminInput" placeholder="你是誰呀？" required>
+                <button type="submit" class="adminBtn">解鎖後台</button>
+            </form>
+        </section>
+
+        <section id="adminPanel" style="display: none;">
+            <div class="adminBox">
+                <h2>發布新公告</h2>
+                <form id="addNewsForm" class="adminForm">
+                    <input type="text" id="newTitle" class="adminInput" placeholder="公告標題" required>
+                    <input type="text" id="newImage" class="adminInput" value="../images/hubNews.png" placeholder="圖片路徑（例如：../images/hubNews.png）" required>
+                    <textarea id="newContent" class="adminInput" rows="3" placeholder="公告詳細內文" required></textarea>
+                    <button type="submit" class="adminBtn">發布新公告</button>
+                </form>
+            </div>
+
+            <h2>編輯或刪除現有公告</h2>
+            <div id="adminNewsList"></div>
+        </section>
+    </main>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

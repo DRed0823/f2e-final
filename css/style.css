@@ -1,0 +1,364 @@
+* {
+    box-sizing: border-box;
+}
+
+:root{
+    --bg-color: #121629;
+    --primary-color: #00e5ff;
+    --accent-color: #ff2a85;
+    --text-color: #fffffe;
+
+    --font-lg: 2rem;
+    --font-md: 1.25rem;
+    --font-sm: 1rem;
+}
+
+body{
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-size: var(--font-sm);
+    line-height: 1.6;
+    margin: 0;
+}
+
+img{
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+#nav{
+    background-color: rgba(255, 255, 255, 0.08);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 40px;
+    border-radius: 12px;
+}
+
+#nav img{
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+}
+
+#navLinks{
+    display: flex;
+    gap: 60px;
+}
+
+.navBtn{
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.navBtn:hover{
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-color) 50%, transparent);
+}
+
+.mainContainer{
+    max-width: 1600px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.heroSection{
+    margin-bottom: 2rem;
+}
+
+.heroImg{
+    width: 100%;
+}
+
+.hywSection{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.mermaidImg{
+    width: 80px;
+    transition: transform 0.25s ease;
+}
+
+.mermaidImg:hover{
+    transform: translateY(-3px);
+}
+
+.adminImg{
+    width: 80px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.adminImg:hover{
+    transform: translateY(-3px);
+}
+
+.news{
+    display: flex;
+    align-items: flex-end;
+    background-color: var(--primary-color);
+    padding: 10px 20px;
+    border-radius: 12px;
+    color: var(--bg-color);
+    margin-bottom: 15px;
+}
+
+.newsCover{
+    width: 200px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.newsTitle{
+    margin: 0px;
+    flex-grow: 1;
+    font-size: var(--font-md);
+}
+
+.newsBtn{
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: var(--font-sm);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.newsBtn:hover{
+    background-color: var(--accent-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-color) 50%, transparent);
+}
+
+.modalOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modalOverlay.open {
+    display: flex;
+}
+
+.modalBox {
+    background-color: var(--bg-color);
+    border: 2px solid var(--primary-color);
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 90%;
+}
+
+.modalOverlay.open .modalBox{
+    animation: popIn 0.25s ease-out;
+}
+
+#closeModal{
+    border: none;
+    cursor: pointer;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+}
+
+#closeModal:hover{
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+.gameNews{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.gameNews a{
+    text-decoration: none;
+    display: block;
+}
+
+.gameCard{
+    width: 100%;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+    border-radius: 12px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.gameCard:hover{
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-color) 50%, transparent);
+}
+
+.gameImg{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.adminBtn{
+    border: none;
+    cursor: pointer;
+    color: var(--bg-color);
+    background-color: var(--primary-color);
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 700;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.adminBtn:hover{
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--accent-color) 50%, transparent);
+}
+
+.adminBox {
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 2px solid var(--primary-color);
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.formGroup {
+    display: flex;
+    gap: 12px;
+}
+
+.adminForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.adminInput {
+    flex-grow: 1;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--primary-color);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: var(--font-sm);
+}
+
+.adminCard {
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    padding: 16px 20px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 700;
+}
+
+.adminActions {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 8px;
+}
+
+.deleteBtn {
+    background-color: var(--accent-color);
+    color: var(--text-color);
+}
+
+#rgb{
+    font-size: 72px;
+    animation: colorChange 0.5s linear infinite;
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes colorChange {
+  0%   { color: red; }
+  20%  { color: orange; }
+  40%  { color: yellow; }
+  60%  { color: lime; }
+  80%  { color: cyan; }
+  100% { color: violet; }
+}
+
+@media (max-width: 1024px){
+    .gameNews{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #nav{
+        gap: 16px;
+        flex-wrap: wrap;
+    }
+
+    #navLinks{
+        gap: 16px;
+    }
+}
+
+@media (max-width: 767px){
+    .gameNews{
+        grid-template-columns: 1fr;
+    }
+
+    #nav{
+        flex-direction: column;
+    }
+
+    #navLinks{
+        flex-direction: column;
+    }
+
+    .news{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .newsCover{
+        width: 100%;
+    }
+
+    .newsBtn {
+        align-self: flex-end;
+    }
+}
